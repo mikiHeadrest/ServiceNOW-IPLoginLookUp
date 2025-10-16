@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="DELETE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>true</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_1834695_iplookup_ipaddressinfo</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Populate IP Address City</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+
+	// Add your code here
+	try { 
+		var r = new sn_ws.RESTMessageV2('x_1834695_iplookup.IPInfo', 'GetIPInfo');
+		r.setStringParameterNoEscape('ipaddress', 'current.ip_address');
+		console.log("IP address in text bot "+current.ip_address);
+		alert('wow');
+		
+		r.setStringParameterNoEscape('specific_field','geo');
+
+		//override authentication profile 
+		//authentication type ='basic'/ 'oauth2'
+		//r.setAuthenticationProfile(authentication type, profile name);
+
+		//set a MID server name if one wants to run the message on MID
+		//r.setMIDServer('MY_MID_SERVER');
+
+		//if the message is configured to communicate through ECC queue, either
+		//by setting a MID server or calling executeAsync, one needs to set skip_sensor
+		//to true. Otherwise, one may get an intermittent error that the response body is null
+		//r.setEccParameter('skip_sensor', true);
+
+		var response = r.execute();
+		var responseBody = response.getBody();
+		var httpStatus = response.getStatusCode();
+
+		// Convert JSON formatted string to a JavaScript Object
+
+		var responseObj = JSON.parse(responseBody);
+		console.log(JSON.stringify(responseObj));
+		// Set the value of the current city
+		current.city = responseObj.city;
+		gs.info("City = " + current.city);
+		current.update();
+	}
+	catch(ex) {
+		gs.info("Uncaught error: "+ex);
+		var message = ex.message;
+	}
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-16 14:06:53</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>258d523a3b60f210f0d15f0f23e45a44</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Populate IP Address City</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="IPLookup" source="x_1834695_iplookup">f078fda23ba87210f0d15f0f23e45ab9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="IPLookup">f078fda23ba87210f0d15f0f23e45ab9</sys_scope>
+        <sys_update_name>sys_script_258d523a3b60f210f0d15f0f23e45a44</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-16 14:52:53</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="DELETE" query="documentkey=258d523a3b60f210f0d15f0f23e45a44"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="IPLookup">f078fda23ba87210f0d15f0f23e45ab9</application>
+        <file_path/>
+        <instance_id>54f46e2033db66947c42c7bb9d5c7b24</instance_id>
+        <instance_name>dev355227</instance_name>
+        <name>sys_script_258d523a3b60f210f0d15f0f23e45a44</name>
+        <payload>&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;record_update sys_domain="global" table="sys_script"&gt;&lt;sys_script action="INSERT_OR_UPDATE"&gt;&lt;abort_action&gt;false&lt;/abort_action&gt;&lt;access&gt;package_private&lt;/access&gt;&lt;action_delete&gt;false&lt;/action_delete&gt;&lt;action_insert&gt;true&lt;/action_insert&gt;&lt;action_query&gt;false&lt;/action_query&gt;&lt;action_update&gt;true&lt;/action_update&gt;&lt;active&gt;true&lt;/active&gt;&lt;add_message&gt;false&lt;/add_message&gt;&lt;advanced&gt;true&lt;/advanced&gt;&lt;change_fields&gt;false&lt;/change_fields&gt;&lt;client_callable&gt;false&lt;/client_callable&gt;&lt;collection&gt;x_1834695_iplookup_ipaddressinfo&lt;/collection&gt;&lt;condition/&gt;&lt;description/&gt;&lt;execute_function&gt;false&lt;/execute_function&gt;&lt;filter_condition/&gt;&lt;is_rest&gt;false&lt;/is_rest&gt;&lt;message/&gt;&lt;name&gt;Populate IP Address City&lt;/name&gt;&lt;order&gt;100&lt;/order&gt;&lt;priority&gt;100&lt;/priority&gt;&lt;rest_method/&gt;&lt;rest_method_text/&gt;&lt;rest_service/&gt;&lt;rest_service_text/&gt;&lt;rest_variables/&gt;&lt;role_conditions/&gt;&lt;script&gt;&lt;![CDATA[(function executeRule(current, previous /*null when async*/) {
+
+	// Add your code here
+	try { 
+		var r = new sn_ws.RESTMessageV2('x_1834695_iplookup.IPInfo', 'GetIPInfo');
+		r.setStringParameterNoEscape('ipaddress', 'current.ip_address');
+		console.log("IP address in text bot "+current.ip_address);
+		alert('wow');
+		
+		r.setStringParameterNoEscape('specific_field','geo');
+
+		//override authentication profile 
+		//authentication type ='basic'/ 'oauth2'
+		//r.setAuthenticationProfile(authentication type, profile name);
+
+		//set a MID server name if one wants to run the message on MID
+		//r.setMIDServer('MY_MID_SERVER');
+
+		//if the message is configured to communicate through ECC queue, either
+		//by setting a MID server or calling executeAsync, one needs to set skip_sensor
+		//to true. Otherwise, one may get an intermittent error that the response body is null
+		//r.setEccParameter('skip_sensor', true);
+
+		var response = r.execute();
+		var responseBody = response.getBody();
+		var httpStatus = response.getStatusCode();
+
+		// Convert JSON formatted string to a JavaScript Object
+
+		var responseObj = JSON.parse(responseBody);
+		console.log(JSON.stringify(responseObj));
+		// Set the value of the current city
+		current.city = responseObj.city;
+		gs.info("City = " + current.city);
+		current.update();
+	}
+	catch(ex) {
+		gs.info("Uncaught error: "+ex);
+		var message = ex.message;
+	}
+})(current, previous);]]&gt;&lt;/script&gt;&lt;sys_class_name&gt;sys_script&lt;/sys_class_name&gt;&lt;sys_created_by&gt;admin&lt;/sys_created_by&gt;&lt;sys_created_on&gt;2025-10-16 14:06:53&lt;/sys_created_on&gt;&lt;sys_domain&gt;global&lt;/sys_domain&gt;&lt;sys_domain_path&gt;/&lt;/sys_domain_path&gt;&lt;sys_id&gt;258d523a3b60f210f0d15f0f23e45a44&lt;/sys_id&gt;&lt;sys_mod_count&gt;3&lt;/sys_mod_count&gt;&lt;sys_name&gt;Populate IP Address City&lt;/sys_name&gt;&lt;sys_overrides/&gt;&lt;sys_package display_value="IPLookup" source="x_1834695_iplookup"&gt;f078fda23ba87210f0d15f0f23e45ab9&lt;/sys_package&gt;&lt;sys_policy/&gt;&lt;sys_scope display_value="IPLookup"&gt;f078fda23ba87210f0d15f0f23e45ab9&lt;/sys_scope&gt;&lt;sys_update_name&gt;sys_script_258d523a3b60f210f0d15f0f23e45a44&lt;/sys_update_name&gt;&lt;sys_updated_by&gt;admin&lt;/sys_updated_by&gt;&lt;sys_updated_on&gt;2025-10-16 14:52:53&lt;/sys_updated_on&gt;&lt;template/&gt;&lt;when&gt;async_always&lt;/when&gt;&lt;/sys_script&gt;&lt;sys_translated_text action="delete_multiple" query="documentkey=258d523a3b60f210f0d15f0f23e45a44"/&gt;&lt;/record_update&gt;</payload>
+        <payload_hash>1223029994</payload_hash>
+        <record_name>Populate IP Address City</record_name>
+        <reverted_from/>
+        <source>8d78fda23ba87210f0d15f0f23e45abd</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-16 14:52:54</sys_created_on>
+        <sys_id>81b8e6f63ba0f210f0d15f0f23e45a2a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>199ed8275c90000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-16 14:52:54</sys_updated_on>
+        <type>Business Rule</type>
+        <update_guid>41b8a27280a0f210a8ad7aed12022ba4</update_guid>
+        <update_guid_history>41b8a27280a0f210a8ad7aed12022ba4:1223029994,6863263219a0f210492d1ef0b5669e58:-1948999440,fae06e76db60f2101e82aafec9d2bd3f:54368109,c32ede3a0f60f21020ec00ab77947857:873380713</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-10-16 14:56:09</sys_created_on>
+        <sys_db_object display_value="" name="sys_script">sys_script</sys_db_object>
+        <sys_id>045b3f28fbf0439a801f54a70d516864</sys_id>
+        <sys_metadata>258d523a3b60f210f0d15f0f23e45a44</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Populate IP Address City</sys_name>
+        <sys_package display_value="IPLookup" source="x_1834695_iplookup">f078fda23ba87210f0d15f0f23e45ab9</sys_package>
+        <sys_parent display_value="">357b56763b60f210f0d15f0f23e45a20</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="IPLookup">f078fda23ba87210f0d15f0f23e45ab9</sys_scope>
+        <sys_scope_delete display_value="">b8eeb6e0262341a68ed8bc2643bec764</sys_scope_delete>
+        <sys_update_name>sys_script_258d523a3b60f210f0d15f0f23e45a44</sys_update_name>
+        <sys_update_version display_value="sys_script_258d523a3b60f210f0d15f0f23e45a44">81b8e6f63ba0f210f0d15f0f23e45a2a</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-10-16 14:56:09</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>
